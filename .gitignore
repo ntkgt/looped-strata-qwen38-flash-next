@@ -1,0 +1,19 @@
+# keep future additions safe: no weights, no datasets, no runtime/PII
+*.safetensors
+*.gguf
+*.log
+*.pid
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# HF datasets are re-fetched by prepare_data.py - do not commit them
+/eval/quality/data/
+
+# raw per-request generation traces can be large; re-run to regenerate
+/eval/quality/out*/
+
+# never commit run configs that carry api keys
+*config*.json
+!eval/quality/*.json
